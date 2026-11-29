@@ -18,10 +18,10 @@
 
 ## 本地 Rust 验证
 
-复现用例为 [`audit_timeline_tl07a_tail_entities`](verification/timeline_probes.rs#L381)。从工作区根目录用以下命令运行。 [运行脚本](verification/run.ps1) · [环境说明](verification/README.md)
+复现用例为 [`audit_timeline_tl07a_tail_entities`](../tools/timeline_probes.rs#L381)。从工作区根目录用以下命令运行。 [运行脚本](../tools/run.ps1) · [环境说明](../tools/README.md)
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\timeline-issues\verification\run.ps1 -Filter audit_timeline_tl07a_tail_entities
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\run.ps1 -Filter audit_timeline_tl07a_tail_entities
 ```
 
 通过正常双席位战斗入口各开一枪，给生命为 50 的即时重生目标造成两次 1 点直击。seat 0 留下一个在 0.75 s 命中 45 点伤害的 Cloud，seat 1 留下一个在 0.25 s 命中 10 点伤害的 Cloud。战斗在 1.0 s 结束，两次场地伤害均在尾段执行。

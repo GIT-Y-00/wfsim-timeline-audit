@@ -22,10 +22,10 @@
 
 ## 本地 Rust 验证
 
-复现用例为 [`audit_timeline_tl05_tl06_tail_chain`](verification/timeline_probes.rs#L316)。从工作区根目录用以下命令运行。 [运行脚本](verification/run.ps1) · [环境说明](verification/README.md)
+复现用例为 [`audit_timeline_tl05_tl06_tail_chain`](../tools/timeline_probes.rs#L316)。从工作区根目录用以下命令运行。 [运行脚本](../tools/run.ps1) · [环境说明](../tools/README.md)
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\timeline-issues\verification\run.ps1 -Filter audit_timeline_tl05_tl06_tail_chain
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\run.ps1 -Filter audit_timeline_tl05_tl06_tail_chain
 ```
 
 通过正常战斗入口运行上述 4 m 间距的十目标场景。B0–B9 均为 50 生命、零护甲、零护盾、零 Overguard 的即时重生目标。战斗长 1.5 s。单发 Impact 直击 B0 后，强制施加的 Toxin 在 1.0 s 击杀 B0。Acid Shells 设置为固定 450、最大生命比例 45%、半径 10 m。实测 B8 在 `taken.by_body()` 中有 295.3125 伤害，B9 为 0。该夹具还发生多次向后重新击杀，记录 B9 的伤害可直接定位第八轮之后的缺口。

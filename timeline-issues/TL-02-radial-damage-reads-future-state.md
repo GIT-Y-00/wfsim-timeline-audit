@@ -20,10 +20,10 @@ A 的电弧在 0.25 s 应命中没有磁力的 B。若一条群体传播路径�
 
 ## 本地 Rust 验证
 
-复现用例为 [`audit_timeline_tl02_magnetic_expiry`](verification/timeline_probes.rs#L216)。从工作区根目录用以下命令运行。 [运行脚本](verification/run.ps1) · [环境说明](verification/README.md)
+复现用例为 [`audit_timeline_tl02_magnetic_expiry`](../tools/timeline_probes.rs#L216)。从工作区根目录用以下命令运行。 [运行脚本](../tools/run.ps1) · [环境说明](../tools/README.md)
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\timeline-issues\verification\run.ps1 -Filter audit_timeline_tl02_magnetic_expiry
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\run.ps1 -Filter audit_timeline_tl02_magnetic_expiry
 ```
 
 为 B 设置 10,000 Overguard 和 10 层在 0.60 s 到期的磁力。用正常异常施加函数排定 1.0 s 的毒素首跳，在 A 的待分发列表置入 0.25 s、基准伤害 20 的电击脉冲。一次推进到 1.25 s 时，B 的伤害记录提交顺序为 1.0 s、0.25 s，剩余 Overguard 为 9,974.5。先推进到 0.50 s 并分发再继续时，记录顺序变为 0.25 s、1.0 s，剩余 Overguard 为 9,909.5。两次最终状态相差 65，等于基准伤害 20 在 1.0 和 4.25 磁力乘区之间的差值。

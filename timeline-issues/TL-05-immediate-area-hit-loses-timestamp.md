@@ -22,10 +22,10 @@
 
 ## 本地 Rust 验证
 
-复现用例为 [`audit_timeline_tl05_tl06_tail_chain`](verification/timeline_probes.rs#L316)。从工作区根目录用以下命令运行。 [运行脚本](verification/run.ps1) · [环境说明](verification/README.md)
+复现用例为 [`audit_timeline_tl05_tl06_tail_chain`](../tools/timeline_probes.rs#L316)。从工作区根目录用以下命令运行。 [运行脚本](../tools/run.ps1) · [环境说明](../tools/README.md)
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\timeline-issues\verification\run.ps1 -Filter audit_timeline_tl05_tl06_tail_chain
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\run.ps1 -Filter audit_timeline_tl05_tl06_tail_chain
 ```
 
 通过正常战斗入口运行一发 10 基准伤害的 Impact 命中，强制施加 `dot_modified_base = 400` 的延迟 Toxin。目标生命为 50，活过直击，在 1.0 s 死亡并触发 Acid Shells，战斗于 1.5 s 结束。用相同种子、相同配置和充足的容量运行两次。记录上界为 2.0 s 时，所有尸爆伤害行均记为 1.5 s。记录上界为 1.5 s 时，尸爆伤害行消失，两次的战斗伤害统计完全相同。混合电弧、Blast 和 Xata 的变体仍需独立回归测试。

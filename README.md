@@ -14,13 +14,13 @@
 - [TL-07B 其他行动者的 DoT 使用错误的尾段增益](timeline-issues/TL-07B-dot-uses-wrong-combatant-context.md)
 - [TL-08 立即重生后的尸爆去重依赖结算窗口](timeline-issues/TL-08-respawn-and-corpse-explosion-deduplication.md)
 
-## 运行复现
+## 复现与调试工具
 
-在 Windows 上准备 Git、mise 和 MSVC 链接器，然后从本仓库根目录运行以下命令。脚本会为基准提交建立独立验证检出，并通过仓库配置使用 Rust 1.97.1。 [复现说明与单项测试索引](timeline-issues/verification/README.md)
+顶层 `tools/` 提供运行脚本、Rust 用例和测试索引。在 Windows 上准备 Git、mise 和 MSVC 链接器，然后从本仓库根目录运行以下命令。脚本会为基准提交建立独立验证检出，并通过仓库配置使用 Rust 1.97.1。已有 WFSim 检出时，可以用 `-RepoPath` 指定。 [复现与调试说明](tools/README.md)
 
 ```powershell
 git clone https://github.com/magenie33/wfsim.git wfsim
-powershell -NoProfile -ExecutionPolicy Bypass -File .\timeline-issues\verification\run.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\run.ps1
 ```
 
-默认用例断言基准提交上观察到的行为。TL-01 另外提供一条用于检验修复结果的回归断言，在基准提交上会失败。 [运行脚本](timeline-issues/verification/run.ps1) · [TL-01 测试](timeline-issues/verification/electricity_window.rs) · [其余 Rust 测试](timeline-issues/verification/timeline_probes.rs)
+默认用例断言基准提交上观察到的行为。TL-01 另外提供一条用于检验修复结果的回归断言，在基准提交上会失败。 [运行脚本](tools/run.ps1) · [TL-01 测试](tools/electricity_window.rs) · [其余 Rust 测试](tools/timeline_probes.rs)

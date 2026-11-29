@@ -18,10 +18,10 @@
 
 ## 本地 Rust 验证
 
-复现用例为 [`audit_timeline_tl07b_second_seat_dot`](verification/timeline_probes.rs#L418)。从工作区根目录用以下命令运行。 [运行脚本](verification/run.ps1) · [环境说明](verification/README.md)
+复现用例为 [`audit_timeline_tl07b_second_seat_dot`](../tools/timeline_probes.rs#L418)。从工作区根目录用以下命令运行。 [运行脚本](../tools/run.ps1) · [环境说明](../tools/README.md)
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\timeline-issues\verification\run.ps1 -Filter audit_timeline_tl07b_second_seat_dot
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\run.ps1 -Filter audit_timeline_tl07b_second_seat_dot
 ```
 
 使用正常双席位战斗入口，两席各在 0 s 开一枪，seat 1 单独施加 Toxin，战斗在 1.5 s 结束。保持 seat 1 的配置不变，只把主席位的阵营乘区由 1.0 改为 2.0。1.0 s 的 Toxin 行在两次运行中都归属 seat 1，但伤害由 50.5 变为 201.0。实测使用结算时重新读取的阵营乘区，元素增益变体仍待专项测试。

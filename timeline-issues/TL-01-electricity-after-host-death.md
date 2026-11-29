@@ -22,13 +22,13 @@
 
 ## 本地 Rust 验证
 
-复现用例为 [`audit_timeline_tl01_electricity_window`](verification/electricity_window.rs#L192)。从工作区根目录用以下命令运行。 [运行脚本](verification/run.ps1) · [环境说明](verification/README.md)
+复现用例为 [`audit_timeline_tl01_electricity_window`](../tools/electricity_window.rs#L192)。从工作区根目录用以下命令运行。 [运行脚本](../tools/run.ps1) · [环境说明](../tools/README.md)
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\timeline-issues\verification\run.ps1 -Filter audit_timeline_tl01_electricity_window
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\run.ps1 -Filter audit_timeline_tl01_electricity_window
 ```
 
-同一夹具还提供[修复行为的回归测试](verification/electricity_window.rs#L200)，筛选名为 `earlier_radial_kill_cancels_later_electric_tick_independent_of_window`，在审计提交上应因宽、窄窗口结果不同而失败。
+同一夹具还提供[修复行为的回归测试](../tools/electricity_window.rs#L200)，筛选名为 `earlier_radial_kill_cancels_later_electric_tick_independent_of_window`，在审计提交上应因宽、窄窗口结果不同而失败。
 
 使用上文的回归测试比较两种推进方式。B 的最大生命为 100,000。通过 `settle_procs` 分别在 0.25 s 和 0.75 s 施加 A、B 的电击，`mb_live` 分别为 4,000 和 10。正常结算两次初始跳伤，确保准备阶段无击杀。将 B 当前生命值降到 100，从 1.0 s 开始比较。此时 A 和 B 的后续跳伤分别排在 1.25 s 和 1.75 s。测试在最终一致性断言处失败，实测如下。
 

@@ -24,10 +24,10 @@
 
 ## 本地 Rust 验证
 
-复现用例为 [`audit_timeline_tl03_planar_chain`](verification/timeline_probes.rs#L232)。从工作区根目录用以下命令运行。 [运行脚本](verification/run.ps1) · [环境说明](verification/README.md)
+复现用例为 [`audit_timeline_tl03_planar_chain`](../tools/timeline_probes.rs#L232)。从工作区根目录用以下命令运行。 [运行脚本](../tools/run.ps1) · [环境说明](../tools/README.md)
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\timeline-issues\verification\run.ps1 -Filter audit_timeline_tl03_planar_chain
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\run.ps1 -Filter audit_timeline_tl03_planar_chain
 ```
 
 通过正常战斗入口运行一个平面单跳链射。B 位于主目标侧面 2 m，生命为 50，立即重生且无护甲。链射对 B 的实测伤害为 37.5，第一发同时强制施加延迟 Toxin。无暴击和随机异常，战斗长 1.5 s。

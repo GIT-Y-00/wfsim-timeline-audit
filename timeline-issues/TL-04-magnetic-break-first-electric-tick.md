@@ -21,10 +21,10 @@
 
 ## 本地 Rust 验证
 
-复现用例为 [`audit_timeline_tl04_magnetic_first_tick`](verification/timeline_probes.rs#L306)。从工作区根目录用以下命令运行。 [运行脚本](verification/run.ps1) · [环境说明](verification/README.md)
+复现用例为 [`audit_timeline_tl04_magnetic_first_tick`](../tools/timeline_probes.rs#L306)。从工作区根目录用以下命令运行。 [运行脚本](../tools/run.ps1) · [环境说明](../tools/README.md)
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\timeline-issues\verification\run.ps1 -Filter audit_timeline_tl04_magnetic_first_tick
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\run.ps1 -Filter audit_timeline_tl04_magnetic_first_tick
 ```
 
 平面坐标 A、B、C、D 分别为 0、2、4、−0.5 m。B 的生命为 1,000，Overguard 上限 100，当前值 10，有 10 层磁力且均于 1.5 s 过期。给 A、D 的待分发列表分别置入 0.25 s 基准伤害 20 的电弧和 0.75 s 基准伤害 100,000 的电弧。A、C、D 使用无限生命，其余触发关闭。

@@ -21,10 +21,10 @@
 
 ## 本地 Rust 验证
 
-复现用例为 [`audit_timeline_tl08_corpse_deduplication`](verification/timeline_probes.rs#L461)。从工作区根目录用以下命令运行。 [运行脚本](verification/run.ps1) · [环境说明](verification/README.md)
+复现用例为 [`audit_timeline_tl08_corpse_deduplication`](../tools/timeline_probes.rs#L461)。从工作区根目录用以下命令运行。 [运行脚本](../tools/run.ps1) · [环境说明](../tools/README.md)
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\timeline-issues\verification\run.ps1 -Filter audit_timeline_tl08_corpse_deduplication
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\run.ps1 -Filter audit_timeline_tl08_corpse_deduplication
 ```
 
 在平面 x 轴放置 A、B、C、D，坐标分别为 0、2、4、−0.5 m。B 有 50 生命且立即重生，其他目标有无限生命。两次电弧的基准伤害分别为 1,000、100,000，均足以击杀 B。夹具使用 3 m 的 Acid Shells 半径，C 只受 B 的尸爆影响。
